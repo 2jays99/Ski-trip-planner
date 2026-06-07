@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan Ski Trip — Dec/Jan 2026–27</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f2ee;
+  --card:#ffffff;
+  --surface:#eeece8;
+  --text:#1a1917;
+  --muted:#6b6860;
+  --subtle:#9b9890;
+  --border:rgba(26,25,23,0.12);
+  --border-strong:rgba(26,25,23,0.2);
+  --r:10px;
+  --r-sm:6px;
+  --shadow:0 1px 3px rgba(0,0,0,0.07);
+}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.6;padding:0 0 80px}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+
+.page{max-width:760px;margin:0 auto;padding:0 20px}
+
+.hero{padding:48px 0 36px;border-bottom:0.5px solid var(--border)}
+.hero-kicker{font-size:11px;letter-spacing:.1em;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+.hero-title{font-size:32px;font-weight:600;letter-spacing:-.5px;line-height:1.2;margin-bottom:10px}
+.hero-sub{font-size:14px;color:var(--muted)}
+
+.planner{padding:32px 0 0}
+.planner-label{font-size:11px;letter-spacing:.07em;color:var(--muted);margin-bottom:14px;text-transform:uppercase}
+
+.dest-tabs{display:flex;gap:8px;margin-bottom:14px}
+.dest-tab{flex:1;padding:10px 10px 10px;border:0.5px solid var(--border);border-radius:var(--r);background:var(--card);text-align:left;transition:border-color .15s,background .15s}
+.dest-tab:hover{border-color:var(--border-strong)}
+.dest-tab.active{border-width:1.5px}
+.dest-tab-name{font-size:13px;font-weight:600;display:block;margin-bottom:2px}
+.dest-tab-pref{font-size:10px;color:var(--muted)}
+.dest-tab-badge{font-size:10px;font-weight:600;padding:1px 7px;border-radius:99px;display:inline-block;margin-bottom:5px}
+
+.sec-nav{display:flex;gap:0;border-bottom:0.5px solid var(--border);margin-bottom:18px}
+.sec-btn{padding:9px 16px;font-size:13px;background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-0.5px;color:var(--muted);font-weight:400;white-space:nowrap}
+.sec-btn.active{color:var(--text);font-weight:600;border-bottom-color:currentColor}
+.sec-btn:hover:not(.active){color:var(--text)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.stat-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.stat-label{font-size:11px;color:var(--muted);margin-bottom:4px}
+.stat-val{font-size:13px;line-height:1.4}
+.stat-val.big{font-size:18px;font-weight:600}
+
+.score-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.score-label{font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 2px}
+
+.note-block{border-radius:var(--r);padding:13px 16px;border-left-width:3px;border-left-style:solid;margin-top:14px}
+.note-block p{font-size:13px;line-height:1.6;margin:0}
+
+.scores-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.scores-title{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px}
+
+.day-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:10px;box-shadow:var(--shadow)}
+.day-header{padding:10px 14px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:10px}
+.day-badge{font-size:11px;font-weight:600;padding:2px 10px;border-radius:99px}
+.day-title-text{font-size:14px;font-weight:600}
+.day-icon{font-size:15px;margin-left:auto;color:var(--muted)}
+.day-body{padding:12px 16px 12px 28px}
+.day-body li{font-size:13px;line-height:1.6;margin-bottom:4px;color:var(--text)}
+
+.bud-tabs{display:flex;gap:8px;margin-bottom:14px}
+.bud-tab{flex:1;padding:9px 6px;font-size:12px;font-weight:600;border-radius:var(--r-sm);border:0.5px solid var(--border);background:var(--card);transition:all .15s}
+
+.cost-table{background:var(--card);border:0.5px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:10px;box-shadow:var(--shadow)}
+.cost-row{padding:9px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cost-row+.cost-row{border-top:0.5px solid var(--border)}
+.cost-name{font-size:13px;font-weight:500;margin-bottom:2px}
+.cost-desc{font-size:11px;color:var(--muted)}
+.cost-amount{text-align:right;flex-shrink:0;min-width:72px}
+.cost-aud{font-size:13px;font-weight:600;margin-bottom:1px}
+.cost-jpy{font-size:11px;color:var(--muted)}
+
+.total-block{border-radius:var(--r);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.total-label{font-size:11px;opacity:.75;margin-bottom:3px}
+.total-amount{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.total-both .total-amount{font-size:20px}
+.cost-note{font-size:11px;color:var(--muted);line-height:1.55}
+
+.ess-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ess-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--r);padding:13px 14px;box-shadow:var(--shadow)}
+.ess-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.ess-icon{font-size:16px;color:var(--muted)}
+.ess-title{font-size:13px;font-weight:600}
+.ess-text{font-size:12px;color:var(--muted);line-height:1.55}
+
+.divider{height:0.5px;background:var(--border);margin:48px 0}
+
+.commentary{padding-bottom:16px}
+.commentary-label{font-size:11px;letter-spacing:.07em;color:var(--muted);margin-bottom:20px;text-transform:uppercase}
+.commentary-section{margin-bottom:28px}
+.commentary-heading{font-size:16px;font-weight:700;letter-spacing:-.2px;margin-bottom:10px;display:flex;align-items:baseline;gap:10px}
+.commentary-heading .pick-badge{font-size:11px;font-weight:600;background:#E1F5EE;color:#085041;padding:2px 9px;border-radius:99px}
+.commentary-body{font-size:14px;color:var(--text);line-height:1.75}
+.commentary-body p+p{margin-top:12px}
+.commentary-callout{background:var(--card);border:0.5px solid var(--border);border-left:3px solid var(--border-strong);border-radius:var(--r);padding:12px 16px;margin-top:14px}
+.commentary-callout p{font-size:13px;line-height:1.65;color:var(--muted)}
+.commentary-callout strong{color:var(--text)}
+
+@media(max-width:540px){
+  .dest-tabs{flex-direction:column}
+  .stat-grid{grid-template-columns:1fr}
+  .ess-grid{grid-template-columns:1fr}
+  .bud-tabs{gap:5px}
+  .hero-title{font-size:24px}
+  .sec-btn{padding:9px 10px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="hero">
+    <p class="hero-kicker">Travel planning</p>
+    <h1 class="hero-title">Japan Ski Trip<br>Dec / Jan 2026–27</h1>
+    <p class="hero-sub">5 days &nbsp;·&nbsp; 2 people &nbsp;·&nbsp; Novice skiers &nbsp;·&nbsp; Australians &nbsp;·&nbsp; Culture + party balance</p>
+  </header>
+
+  <section class="planner">
+    <p class="planner-label">Interactive planner</p>
+    <div class="dest-tabs" id="destTabs"></div>
+    <nav class="sec-nav" id="secNav"></nav>
+    <div id="content"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="commentary">
+    <p class="commentary-label">Notes &amp; recommendations</p>
+
+    <div class="commentary-section">
+      <h2 class="commentary-heading">
+        Nozawa Onsen — top pick
+        <span class="pick-badge">recommended</span>
+      </h2>
+      <div class="commentary-body">
+        <p>Nozawa Onsen hits the brief the closest. It has the cheapest lift passes of the three resorts, is the most authentically Japanese, has a legitimate (if low-key) bar scene, and the 13 free public onsens scattered through the village are genuinely one of the best experiences on a Japan ski trip. For two novice Australians who want culture <em>and</em> a good time, it threads that needle better than anywhere.</p>
+      </div>
+    </div>
+
+    <div class="commentary-section">
+      <h2 class="commentary-heading">Hakuba Valley — best for beginners</h2>
+      <div class="commentary-body">
+        <p>Hakuba is the better call if your priority is slope progression — it has the widest beginner terrain variety in Japan, and the day trip options are slightly more rewarding. Matsumoto Castle in particular is stunning and only 1.5 hours away.</p>
+      </div>
+    </div>
+
+    <div class="commentary-section">
+      <h2 class="commentary-heading">Niseko — best party scene</h2>
+      <div class="commentary-body">
+        <p>Niseko is the obvious choice if you want to go hard on the après-ski scene. It's basically an Australian ski resort that happens to be in Japan — incredible powder, everyone speaks English, Hirafu is lively every night. But you pay for all of that, the cultural depth is minimal, and it requires an extra domestic flight leg on top of your international connection.</p>
+      </div>
+    </div>
+
+    <div class="commentary-section">
+      <h2 class="commentary-heading">Important timing notes</h2>
+      <div class="commentary-body">
+        <p>The prices in the planner are based on 2025/26 season data — the most current available. Expect a 5–10% uplift when 2026/27 pricing is confirmed, typically announced around September–October 2026.</p>
+      </div>
+      <div class="commentary-callout">
+        <p><strong>Avoid Christmas week (Dec 25–Jan 5) if you can.</strong> That window is the most expensive and most crowded, with accommodation prices 30–50% higher and noticeably longer lift queues. The sweet spot for value is mid-December (Dec 13–23) or mid-January (from Jan 10 onwards).</p>
+      </div>
+    </div>
+
+    <div class="commentary-section">
+      <h2 class="commentary-heading">Book now</h2>
+      <div class="commentary-body">
+        <p>For Nozawa and Hakuba in particular, the best pensions and guesthouses with half-board (dinner and breakfast) fill up months ahead of peak dates. Being in June, you're at a good point to secure something solid — don't leave it past September.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const RATE=110;
+const fmt=y=>'A$'+Math.round(y/RATE).toLocaleString();
+
+const DESTS=[
+  {id:'nozawa',name:'Nozawa Onsen',pref:'Nagano Prefecture',pick:true,
+   accent:'#0F6E56',aLight:'#E1F5EE',aText:'#085041',
+   scores:[['Value for money',5],['Cultural experience',5],['Party / nightlife',3],['English friendliness',4],['Beginner terrain',4]],
+   airIn:'Tokyo Narita (NRT) or Haneda (HND)',airOut:'Tokyo Narita (NRT) or Haneda (HND)',
+   transfer:'Shinkansen → Iiyama (~2 hrs) + Nozawa Liner bus (~20 min)',
+   tCost:'~¥9,700 / person one-way',liftPass:'¥7,500 / day',
+   note:'Cheapest lift passes among major resorts. 13 free public onsens scattered through the village — you will not pay for a single soak.'
+  },
+  {id:'hakuba',name:'Hakuba Valley',pref:'Nagano Prefecture',pick:false,
+   accent:'#185FA5',aLight:'#E6F1FB',aText:'#0C447C',
+   scores:[['Value for money',4],['Cultural experience',4],['Party / nightlife',3],['English friendliness',4],['Beginner terrain',5]],
+   airIn:'Tokyo Narita (NRT) or Haneda (HND)',airOut:'Tokyo Narita (NRT) or Haneda (HND)',
+   transfer:'Shinkansen → Nagano (~80 min) + highway bus → Hakuba (~75 min)',
+   tCost:'~¥10,400 / person one-way',liftPass:'¥7,700–¥10,400 / day',
+   note:'Hosted the 1998 Winter Olympics. 10 interconnected resorts linked by a free Valley Shuttle. Dedicated beginner parks at Goryu and Happo-One.'
+  },
+  {id:'niseko',name:'Niseko United',pref:'Hokkaido',pick:false,
+   accent:'#854F0B',aLight:'#FAEEDA',aText:'#633806',
+   scores:[['Value for money',2],['Cultural experience',2],['Party / nightlife',5],['English friendliness',5],['Beginner terrain',4]],
+   airIn:'Tokyo NRT/HND → domestic flight to Sapporo (CTS)',airOut:'New Chitose (CTS) — direct to AUS or via Tokyo',
+   transfer:'Domestic flight NRT→CTS (~1.5 hrs) + Resort Liner bus (~2.5 hrs)',
+   tCost:'~¥21,000 / person one-way',liftPass:'¥12,000 / day',
+   note:'Enormous Australian expat community in Hirafu. Best apres-ski in Japan. English menus, lessons, and signage throughout. Premium price tag to match.'
+  }
+];
+
+const DAYS=[
+  {day:1,title:'Arrive & settle in',icon:'ti-plane-arrival',
+   nozawa:['Land at Tokyo NRT/HND; express train to Tokyo Station (60–90 min)','Hokuriku Shinkansen to Iiyama (~2 hrs), then Nozawa Liner bus to village (~20 min)','Check in; walk the lantern-lit cobblestone village streets at leisure','First soak at Ōyu — the most iconic free public onsen in the village','Dinner at a local izakaya: yakitori, mountain vegetables, cold sake'],
+   hakuba:['Land at Tokyo NRT/HND; express train to Tokyo Station (60–90 min)','Hokuriku Shinkansen to Nagano (~80 min) + highway bus to Hakuba (~75 min)','Check in; visit a ski hire shop — most stay open until 8 or 9pm','Walk the illuminated main strip and scope the terrain for tomorrow','Dinner in Echoland area — ramen, izakaya, or Western food if preferred'],
+   niseko:['Land Tokyo NRT; connect to domestic flight to Sapporo New Chitose (~1.5 hrs)','Resort Liner bus from CTS to Hirafu village centre (~2.5 hrs)','Check in — Hirafu puts you steps from lifts, bars, and restaurants','Hire ski gear from one of many English-run shops on the main strip','First night: Hirafu has bars open from 4pm — ease into the apres-ski scene']
+  },
+  {day:2,title:'Ski day 1 + après-ski',icon:'ti-snowflake',
+   nozawa:['Morning group ski lesson (English-speaking instructors available)','Afternoon: wide green runs off the Nagasaka gondola — perfect for novices','Mid-slope break at a free riverside onsen near the lifts','Evening: soak at Ōyu or Kawaranoyu (both free), then izakaya dinner','Nightlife: The Pub and other cosy bars welcoming to Australians'],
+   hakuba:['Morning group lesson at Goryu or Happo-One ski school','Afternoon: Goryu\'s "Paradise Run" — ideal for building beginner confidence','Use the free Valley Shuttle to move between villages','Evening: soak at Mimizuku no Yu (¥700), then izakaya dinner','Après: Mimi\'s, Black Dragon, or Tapas Bar in the Wadano/Echoland strip'],
+   niseko:['Morning group lesson — multiple international schools, excellent English','Afternoon: Hirafu\'s expansive beginner zone; gentle powder runs','Optional: night skiing at Grand Hirafu from 4pm (small supplement)','Après-ski starts early — the whole main strip activates around 3–4pm','Dinner: English menus everywhere — ramen, yakiniku, pasta, steak']
+  },
+  {day:3,title:'Full ski day',icon:'ti-mountain',
+   nozawa:['Full day across the 20-lift network — try the Hikage area for variety','Brief stop: Nozawa Ski Museum at Hikage gondola base (¥300, optional)','Lunch at a mid-mountain restaurant: yakisoba, curry, or udon','Afternoon: push into first blue runs if confidence has built','Evening: sake-tasting walk through the village, traditional dinner'],
+   hakuba:['Take the Valley Shuttle to a different resort — Hakuba 47 or Cortina','Both offer distinct terrain and clear English signage throughout','Lunch with stunning Northern Alps views from a mountain restaurant','Return to base resort for a final afternoon session','Evening: craft beer and izakaya dinner in the valley'],
+   niseko:['Full Niseko United day — inter-resort shuttle included with lift pass','Try Annupuri for quieter, wider slopes and classic powder sensation','Four mountains total; great variety even for novice skill development','Lunch at Hanazono mountain restaurant — excellent food, great views','Final evening on the Hirafu strip before tomorrow\'s choice']
+  },
+  {day:4,title:'Ski day 3 — or day trip',icon:'ti-map-2',
+   nozawa:['Option A — Ski day 3: tackle steeper blue runs; your confidence is there','Option B — Jigokudani Snow Monkey Park (90 min via Shinkansen, Yudanaka)','Watch Japanese macaques bathing in steaming hot springs — genuinely magical','Continue to Nagano city: Zenkō-ji temple is free, 1,400 years old, unmissable','Return for a farewell dinner and one last sake in the village'],
+   hakuba:['Option A — Ski day 3: revisit favourites or try another valley resort','Option B — Matsumoto Castle (1.5 hrs by bus/train) — Japan\'s finest feudal castle','Matsumoto exterior is free; interior ¥720. Crow-black and beautiful','Alternative: Nagano city (45 min Shinkansen) — Zenkō-ji + street food','Return for a final mountain dinner in the Hakuba Valley'],
+   niseko:['Option A — Ski day 3: revisit best terrain or try a backcountry intro tour','Option B — Sapporo city day trip (2 hrs by bus from Hirafu)','Sapporo: Sapporo Beer Museum, Ramen Republic, Tanukikoji shopping arcade','Nijo Fish Market: fresh Hokkaido crab, sea urchin, king salmon in winter','Return evening bus; one final night on the Hirafu strip']
+  },
+  {day:5,title:'Return home',icon:'ti-plane-departure',
+   nozawa:['Checkout; one final sunrise run before 9am if the spirit moves you','Nozawa Liner bus to Iiyama, Shinkansen back to Tokyo (NRT or HND)','Allow 4–5 hours total transfer time to the airport','Evening or overnight flight back to Australia','Tip: buy sake and regional gifts at Iiyama or Nagano stations'],
+   hakuba:['Checkout; Happo-One lifts open at 8am for one final run','Highway bus to Nagano Station, Shinkansen to Tokyo NRT or HND','Allow 4–5 hours; or extend a night in Tokyo to cushion the landing','Tokyo Station has excellent sake, matcha, and snack gift shops','Evening or overnight flight back to Australia'],
+   niseko:['Checkout from Hirafu; Resort Liner bus to New Chitose Airport (~2.5 hrs)','Check direct flights: CTS → Sydney or Melbourne (Jetstar/ANA/JAL — seasonal)','Alternatively: CTS → Tokyo NRT/HND, then connect home','Either way, allow 3 hours minimum at CTS before your departure','CTS airport: excellent Hokkaido gifts — Royce chocolate, butter, king crab']
+  }
+];
+
+const COSTS={
+  nozawa:{
+    budget:[['Accommodation',16500,'3 nights hostel / budget ski lodge (dorm or twin share)'],['Return transport',19400,'Shinkansen ×2 + Nozawa Liner bus ×2 from Tokyo'],['Lift pass (3 days)',22500,'3 × ¥7,500 / day'],['Ski + boot rental',15000,'3 days, basic package'],['Group lesson',10000,'1 × half-day lesson, English instructor'],['Food & drink',16000,'4 days × ¥4,000 (izakaya, convenience store, simple meals)'],['Onsens',0,'FREE — 13 public onsens in the village'],['Day trip',3500,'Train to Jigokudani + ¥1,200 Snow Monkey Park entry'],['Misc',5000,'Drinks, snacks, tips']],
+    mid:[['Accommodation',48000,'3 nights pension / guesthouse (dinner & breakfast often included)'],['Return transport',19400,'Shinkansen ×2 + Nozawa Liner bus ×2 from Tokyo'],['Lift pass (3 days)',22500,'3 × ¥7,500 / day'],['Ski + boot rental',24000,'3 days, mid-range package with helmet'],['Group lessons',20000,'2 × half-day lessons'],['Food & drink',28000,'4 days × ¥7,000 (sit-down meals, izakaya, après drinks)'],['Onsens',0,'FREE public onsens throughout the village'],['Day trip',4500,'Train to Jigokudani + entry + light lunch in Yudanaka'],['Misc',8000,'Sake tasting, shopping, incidentals']],
+    premium:[['Accommodation',114000,'3 nights ryokan or boutique hotel (meals + private onsen included)'],['Return transport',19400,'Shinkansen ×2 + Nozawa Liner bus ×2 from Tokyo'],['Lift pass (3 days)',22500,'3 × ¥7,500 / day'],['Ski + boot rental',36000,'3 days premium demo gear + top-brand equipment'],['Private lesson',40000,'1 × private half-day lesson'],['Food & drink',56000,'4 days × ¥14,000 (fine dining, craft sake, cocktail bars)'],['Onsens',6000,'Private ryokan onsen + optional premium day spa'],['Day trip',8000,'Private taxi: Snow Monkeys + Zenkō-ji guided experience'],['Misc',15000,'Premium gifts, sake collection, incidentals']]
+  },
+  hakuba:{
+    budget:[['Accommodation',18000,'3 nights hostel / budget guesthouse'],['Return transport',20800,'Shinkansen ×2 + highway bus ×2 (Tokyo ↔ Hakuba)'],['Lift pass (3 days)',23100,'3 × ¥7,700 (Goryu/47, advance online price)'],['Ski + boot rental',16500,'3 days, basic package'],['Group lesson',11000,'1 × half-day lesson'],['Food & drink',18000,'4 days × ¥4,500'],['Onsens',1400,'2 × public day onsen (Mimizuku no Yu, ¥700 each)'],['Day trip',5000,'Bus/train to Matsumoto or Snow Monkey Park + entry'],['Misc',5000,'Drinks, incidentals']],
+    mid:[['Accommodation',54000,'3 nights pension / minshuku (breakfast + dinner included)'],['Return transport',20800,'Shinkansen ×2 + highway bus ×2'],['Lift pass (3 days)',31200,'3 × ¥10,400 (Hakuba Valley full pass)'],['Ski + boot rental',27000,'3 days mid-range ski + boot + helmet'],['Group lessons',22000,'2 × half-day lessons'],['Food & drink',32000,'4 days × ¥8,000'],['Onsens',3000,'3 × onsen visits (~¥1,000 each)'],['Day trip',5000,'Matsumoto Castle + lunch'],['Misc',8000,'Après drinks, incidentals']],
+    premium:[['Accommodation',126000,'3 nights boutique hotel / chalet (ski-in or slope-adjacent)'],['Return transport',20800,'Shinkansen ×2 + highway bus ×2'],['Lift pass (3 days)',31200,'3 × ¥10,400 (Hakuba Valley)'],['Ski + boot rental',39000,'3 days premium demo skis + custom-fit boots'],['Private lesson',45000,'1 × private half-day lesson'],['Food & drink',60000,'4 days × ¥15,000 (fine dining, cocktail bars)'],['Onsens',8000,'Luxury spa day + premium onsen access'],['Day trip',15000,'Private chartered trip to Matsumoto or Snow Monkeys'],['Misc',15000,'Shopping, premium gifts, incidentals']]
+  },
+  niseko:{
+    budget:[['Accommodation',21000,'3 nights hostel / budget lodge in Hirafu'],['Return transport',27000,'Domestic flight NRT→CTS (¥15k) + Resort Liner buses (¥6k × 2)'],['Lift pass (3 days)',36000,'3 × ¥12,000 (Niseko United day pass)'],['Ski + boot rental',16500,'3 days, basic package'],['Group lesson',12000,'1 × half-day lesson'],['Food & drink',22000,'4 days × ¥5,500 (restaurants + convenience stores)'],['Onsens',2000,'2 × resort onsen visits (~¥1,000 each)'],['Day trip',4000,'Return bus to Sapporo + Sapporo Beer Museum entry'],['Misc',3000,'Incidentals']],
+    mid:[['Accommodation',60000,'3 nights mid-range hotel / apartment in Hirafu'],['Return transport',27000,'Domestic flight NRT→CTS + Resort Liner buses'],['Lift pass (3 days)',36000,'3 × ¥12,000'],['Ski + boot rental',30000,'3 days mid-range ski + boot + helmet'],['Group lessons',24000,'2 × half-day lessons'],['Food & drink',36000,'4 days × ¥9,000 (restaurant meals + evening drinks)'],['Onsens',2000,'Hotel / resort onsen visits'],['Day trip',5000,'Sapporo: ramen + Nijo Fish Market'],['Misc',10000,'Nightlife, shopping, incidentals']],
+    premium:[['Accommodation',165000,'3 nights luxury ski-in/out condo or 5-star hotel'],['Return transport',27000,'Domestic flight NRT→CTS + Resort Liner buses'],['Lift pass (3 days)',36000,'3 × ¥12,000'],['Ski + boot rental',45000,'3 days premium demo gear + custom-fit boots'],['Private lesson',50000,'1 × private full-day lesson with top instructor'],['Food & drink',72000,'4 days × ¥18,000 (fine dining + cocktail bars)'],['Onsens',10000,'Private onsen access + luxury spa treatments'],['Day trip',20000,'Private car + guide to Sapporo: food tour, fish market, crab lunch'],['Misc',20000,'Shopping, premium gifts, Royce chocolate, incidentals']]
+  }
+};
+
+const BUDGETS=[
+  {id:'budget',label:'Budget',color:'#3B6D11',lc:'#EAF3DE',tc:'#27500A'},
+  {id:'mid',label:'Mid-range',color:'#185FA5',lc:'#E6F1FB',tc:'#0C447C'},
+  {id:'premium',label:'Premium',color:'#854F0B',lc:'#FAEEDA',tc:'#633806'}
+];
+
+const ESSENTIALS=[
+  {icon:'ti-id',title:'Visa',text:'No visa required. Australians receive a free 90-day tourist entry on arrival — just show your passport at immigration.'},
+  {icon:'ti-credit-card',title:'Suica / IC card',text:'Load ¥3,000–5,000 on arrival at the airport. Use for trains, buses, convenience stores, and vending machines throughout your trip.'},
+  {icon:'ti-cash',title:'Cash (yen)',text:'Japan is largely cash-based outside major cities. Use 7-Eleven or Japan Post ATMs — English menus, all foreign cards accepted.'},
+  {icon:'ti-train',title:'JR pass (Nagano)',text:'For Nozawa or Hakuba, the JR East Nagano Niigata Pass (~¥26,000/person, ~A$236) covers Shinkansen and day-trip trains. Worth it if you plan a day out.'},
+  {icon:'ti-shield-check',title:'Travel insurance',text:'Essential. Ensure your policy explicitly covers skiing. Medical bills for a ski injury without insurance can run ¥30,000–¥100,000+.'},
+  {icon:'ti-snowflake',title:'Ski gear',text:'Do not bring skis from Australia — airline fees are high and on-mountain rental is excellent. Rent boots too, for proper fit.'},
+  {icon:'ti-calendar-event',title:'Timing tip',text:'Christmas week and New Year (Dec 25–Jan 5) are the most expensive and crowded. Mid-December or mid-January offer better value and shorter queues.'},
+  {icon:'ti-clock',title:'Book ahead',text:'Good accommodation fills 3–6 months out for peak dates. Pre-book lessons and ski rental too, especially over Christmas and New Year.'}
+];
+
+let state={tab:'nozawa',section:'overview',budget:'mid'};
+
+function dot(filled,color){
+  return `<span class="dot" style="background:${filled?color:'#d4d2ce'}"></span>`;
+}
+
+function renderOverview(d){
+  const scoreRows=d.scores.map(([label,val])=>`
+    <div class="score-row">
+      <span class="score-label">${label}</span>
+      <span>${[1,2,3,4,5].map(i=>dot(i<=val,d.accent)).join('')}</span>
+    </div>`).join('');
+  return `
+    <div class="stat-grid">
+      ${[['Fly into',d.airIn,''],['Fly out of',d.airOut,''],['Transfer method',d.transfer,''],['Day lift pass',d.liftPass,'big']].map(([l,v,cls])=>`
+        <div class="stat-card">
+          <p class="stat-label">${l}</p>
+          <p class="stat-val ${cls}">${v}</p>
+        </div>`).join('')}
+    </div>
+    <div class="scores-card">
+      <p class="scores-title">Trip ratings</p>
+      ${scoreRows}
+    </div>
+    <div class="note-block" style="background:${d.aLight};border-color:${d.accent}">
+      <p style="font-size:13px;line-height:1.6;color:${d.aText}">${d.note}</p>
+    </div>`;
+}
+
+function renderItinerary(d){
+  return DAYS.map(day=>`
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-badge" style="background:${d.aLight};color:${d.aText}">Day ${day.day}</span>
+        <span class="day-title-text">${day.title}</span>
+        <i class="ti ${day.icon} day-icon" aria-hidden="true"></i>
+      </div>
+      <ul class="day-body">
+        ${day[state.tab].map(item=>`<li>${item}</li>`).join('')}
+      </ul>
+    </div>`).join('');
+}
+
+function renderCosts(){
+  const b=BUDGETS.find(x=>x.id===state.budget);
+  const rows=COSTS[state.tab][state.budget];
+  const total=rows.reduce((s,r)=>s+r[1],0);
+  const tabs=BUDGETS.map(bud=>`
+    <button class="bud-tab" onclick="setB('${bud.id}')" style="border-color:${state.budget===bud.id?bud.color:'rgba(26,25,23,0.12)'};background:${state.budget===bud.id?bud.lc:'#fff'};color:${state.budget===bud.id?bud.tc:'#6b6860'};font-weight:${state.budget===bud.id?'700':'500'}">${bud.label}</button>`).join('');
+  const rowHtml=rows.map(r=>`
+    <div class="cost-row">
+      <div>
+        <p class="cost-name">${r[0]}</p>
+        <p class="cost-desc">${r[2]}</p>
+      </div>
+      <div class="cost-amount">
+        <p class="cost-aud">${r[1]===0?'Free':fmt(r[1])}</p>
+        ${r[1]>0?`<p class="cost-jpy">¥${r[1].toLocaleString()}</p>`:''}
+      </div>
+    </div>`).join('');
+  return `
+    <div class="bud-tabs">${tabs}</div>
+    <div class="cost-table">${rowHtml}</div>
+    <div class="total-block" style="background:${b.lc}">
+      <div>
+        <p class="total-label" style="color:${b.tc}">Per person</p>
+        <p class="total-amount" style="color:${b.tc}">${fmt(total)}</p>
+      </div>
+      <div class="total-both" style="text-align:right">
+        <p class="total-label" style="color:${b.tc}">Both of you</p>
+        <p class="total-amount" style="color:${b.tc}">${fmt(total*2)}</p>
+      </div>
+    </div>
+    <p class="cost-note">Based on ¥${RATE} per A$1 (mid-market rate, June 2026). Excludes flights to/from Japan. Prices based on 2025/26 season data; 2026/27 rates not yet announced — expect a 5–10% rise.</p>`;
+}
+
+function renderEssentials(){
+  return `<div class="ess-grid">
+    ${ESSENTIALS.map(e=>`
+      <div class="ess-card">
+        <div class="ess-head">
+          <i class="ti ${e.icon} ess-icon" aria-hidden="true"></i>
+          <span class="ess-title">${e.title}</span>
+        </div>
+        <p class="ess-text">${e.text}</p>
+      </div>`).join('')}
+  </div>`;
+}
+
+function render(){
+  const d=DESTS.find(x=>x.id===state.tab);
+  const SECTIONS=[{id:'overview',label:'Overview'},{id:'itinerary',label:'Day by day'},{id:'costs',label:'Costs'},{id:'essentials',label:'Essentials'}];
+
+  document.getElementById('destTabs').innerHTML=DESTS.map(x=>`
+    <button class="dest-tab${state.tab===x.id?' active':''}" onclick="setT('${x.id}')" style="${state.tab===x.id?`border-color:${x.accent};border-width:1.5px;background:${x.aLight}`:''}">
+      ${x.pick&&state.tab===x.id?`<span class="dest-tab-badge" style="background:${x.accent};color:#fff">Top pick</span>`:''}
+      <span class="dest-tab-name" style="${state.tab===x.id?`color:${x.aText}`:''}">  ${x.name}</span>
+      <span class="dest-tab-pref">${x.pref}</span>
+    </button>`).join('');
+
+  document.getElementById('secNav').innerHTML=SECTIONS.map(s=>`
+    <button class="sec-btn${state.section===s.id?' active':''}" onclick="setS('${s.id}')" ${state.section===s.id?`style="border-bottom-color:${d.accent}"`:''}>${s.label}</button>`).join('');
+
+  let content='';
+  if(state.section==='overview') content=renderOverview(d);
+  else if(state.section==='itinerary') content=renderItinerary(d);
+  else if(state.section==='costs') content=renderCosts();
+  else content=renderEssentials();
+  document.getElementById('content').innerHTML=content;
+}
+
+window.setT=(id)=>{state.tab=id;render()};
+window.setS=(id)=>{state.section=id;render()};
+window.setB=(id)=>{state.budget=id;render()};
+render();
+</script>
+</body>
+</html>
